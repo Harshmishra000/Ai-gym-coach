@@ -218,6 +218,12 @@ def main():
         if workout_started:
             st.divider()
             exercise = st.session_state.get("exercise_type", "")
+            if st.session_state.get("voice_pipeline") is None:
+                st.warning("Voice: OFF (Groq key not found)")
+            else:
+                st.caption("Voice: ON")
+            if st.session_state.get("voice_error"):
+                st.error(st.session_state.voice_error)
 
             st.subheader("Progress")
             st.metric(

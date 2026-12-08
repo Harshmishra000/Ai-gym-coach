@@ -39,6 +39,7 @@ def _process_voice_event(
 
     except Exception as e:
         print(f"Voice event '{event}' failed: {e}")
+        st.session_state.voice_error = f"{event} failed: {e}"
 
 
 def sync_metrics_update(context):
